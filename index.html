@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Досуг с Давыдиком 🎪</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #110813; /* Глубокий темный фон */
+            color: #f5e6eb;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 450px;
+            padding: 30px 20px 100px;
+            box-sizing: border-box;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .profile-pic {
+            /* УВЕЛИЧЕНО В 2 РАЗА (со 120px) */
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            border: 3px solid #ff2a6d; /* Неоново-розовый акцент */
+            object-fit: cover;
+            box-shadow: 0 0 20px rgba(255, 42, 109, 0.4);
+            margin-bottom: 15px;
+        }
+        .intro-text {
+            background-color: #1f1122;
+            padding: 20px;
+            border-radius: 16px;
+            font-size: 15px;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            border-left: 4px solid #05d9e8; /* Неоново-голубой акцент */
+        }
+        
+        /* Шутливое соглашение */
+        .agreement-box {
+            background-color: #2a101a;
+            border: 1px dashed #ff2a6d;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            font-size: 13px;
+            color: #ff99bc;
+        }
+        .agreement-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            cursor: pointer;
+        }
+        .agreement-label input {
+            margin-top: 3px;
+            transform: scale(1.3);
+            accent-color: #ff2a6d;
+        }
+
+        h3 {
+            text-align: center;
+            color: #05d9e8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        /* Выбор участницы (круглые фото в ряд) */
+        .girls-row {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            flex-wrap: wrap; /* Чтобы большие фото не вылезали на узких экранах */
+            gap: 10px;
+        }
+        .girl-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            width: 30%;
+            min-width: 140px; /* Минимальная ширина по размеру фото */
+        }
+        .girl-card input {
+            display: none;
+        }
+        .girl-pic {
+            /* УВЕЛИЧЕНО В 2 РАЗА (с 70px) */
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #333;
+            transition: all 0.3s ease;
+            /* УБРАН grayscale(100%), фото теперь цветные */
+        }
+        .girl-card span {
+            margin-top: 8px;
+            font-size: 14px;
+            color: #888;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        .girl-card input:checked + .girl-pic {
+            border-color: #05d9e8;
+            box-shadow: 0 0 15px rgba(5, 217, 232, 0.5);
+        }
+        .girl-card input:checked ~ span {
+            color: #05d9e8;
+        }
+
+        /* Выбор досуга */
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+        .option-item {
+            background-color: #1f1122;
+            padding: 16px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid transparent;
+        }
+        .option-item input[type="radio"] {
+            display: none;
+        }
+        .radio-circle {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #888;
+            border-radius: 50%;
+            margin-right: 15px;
+            position: relative;
+        }
+        .option-item input[type="radio"]:checked + .radio-circle {
+            border-color: #ff2a6d;
+        }
+        .option-item input[type="radio"]:checked + .radio-circle::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background-color: #ff2a6d;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .option-item input[type="radio"]:checked ~ span {
+            color: #fff;
+            font-weight: bold;
+        }
+        
+        /* Свое поле для ввода */
+        .custom-input-wrapper {
+            width: 100%;
+            margin-top: 10px;
+            display: none; /* Скрыто по умолчанию */
+        }
+        #custom-text {
+            width: 100%;
+            background-color: #110813;
+            border: 1px solid #ff2a6d;
+            color: #fff;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 15px;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        button.submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(45deg, #ff2a6d, #d91c5c);
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            font-size: 18px;
+            font-weight: 800;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 42, 109, 0.4);
+        }
+        button.submit-btn:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <img src="https://i.postimg.cc/K8QJFBGD/photo_5291972967006935665_y.jpg" alt="Давыдик" class="profile-pic">
+        <h2 style="margin: 10px 0 0 0;">Секретное меню 🃏</h2>
+    </div>
+
+    <div class="intro-text">
+        Привет, мои курочки 🐔<br><br>
+        Знаю, что мы скучно проводим время, и я решил разбавить это интерактивным моментом) Так как я что-то могу делать руками и кодить, я собрал на коленке эту шляпу 🎩, чтобы дать вам выбор, чем мы займемся вечером (прямо сейчас).<br><br>
+        Выберите себя как участника и подтвердите соглашение ниже 👇
+    </div>
+
+    <form id="tg-form">
+        <div class="agreement-box">
+            <label class="agreement-label">
+                <input type="checkbox" id="agreement" required>
+                <span>
+                    <strong>Я согласна</strong> на обработку персональных данных, передачу всего материала, что у меня есть в личных сообщениях Давыдику, клянусь любить и уважать его всегда и чуть дольше. Обязуюсь говорить ему о том, как я его люблю и ценю. Обещаю, что буду убирать за ним туалет, когда он покакал 💩.<br><br>
+                    <i>В ответ Давыдик обещает исправлять ситуацию с проведением досуга и веселить вас по мере возможности! 🤡</i>
+                </span>
+            </label>
+        </div>
+
+        <h3>Кто сегодня в игре? 🎯</h3>
+        <div class="girls-row">
+            <label class="girl-card">
+                <input type="radio" name="Участница" value="Инна" required>
+                <img src="https://i.postimg.cc/cLTXZwxc/photo_5291972967006935668_y.jpg" class="girl-pic" alt="Инна">
+                <span>Инна</span>
+            </label>
+            <label class="girl-card">
+                <input type="radio" name="Участница" value="Сабина">
+                <img src="https://i.postimg.cc/wjF0HLqL/photo_5291972967006935662_y.jpg" class="girl-pic" alt="Сабина">
+                <span>Сабина</span>
+            </label>
+            <label class="girl-card">
+                <input type="radio" name="Участница" value="Моника">
+                <img src="https://i.postimg.cc/jSvZKPxQ/photo_5291972967006935666_y.jpg" class="girl-pic" alt="Моника">
+                <span>Моника</span>
+            </label>
+        </div>
+
+        <h3>План действий 🎲</h3>
+        <div class="options-group">
+            <label class="option-item">
+                <input type="radio" name="Досуг" value="Участие в онлайн квизе" required onclick="toggleCustomInput(false)">
+                <div class="radio-circle"></div>
+                <span>🧠 Участие в онлайн квизе</span>
+            </label>
+            <label class="option-item">
+                <input type="radio" name="Досуг" value="Просмотр хоррора или комедии" onclick="toggleCustomInput(false)">
+                <div class="radio-circle"></div>
+                <span>🎬 Просмотр хоррора или комедии</span>
+            </label>
+            <label class="option-item">
+                <input type="radio" name="Досуг" value="Настолка монополия (чтобы поругаться)" onclick="toggleCustomInput(false)">
+                <div class="radio-circle"></div>
+                <span>🎲 Настолка Монополия (чтобы поругаться)</span>
+            </label>
+            <label class="option-item">
+                <input type="radio" name="Досуг" value="Записать тиктоки" onclick="toggleCustomInput(false)">
+                <div class="radio-circle"></div>
+                <span>📱 Записать тиктоки</span>
+            </label>
+            <label class="option-item">
+                <input type="radio" name="Досуг" value="Давыдик приготовит что захотите" onclick="toggleCustomInput(false)">
+                <div class="radio-circle"></div>
+                <span>👨‍🍳 Давыдик приготовит по вашей прихоти</span>
+            </label>
+            <label class="option-item">
+                <input type="radio" name="Досуг" value="Интерактивная игра Крокодил" onclick="toggleCustomInput(false)">
+                <div class="radio-circle"></div>
+                <span>🐊 Игра Крокодил</span>
+            </label>
+            <label class="option-item">
+                <input type="radio" name="Досуг" value="Свой вариант" onclick="toggleCustomInput(true)">
+                <div class="radio-circle"></div>
+                <span>💡 Ваши предложения...</span>
+            </label>
+            
+            <div class="custom-input-wrapper" id="custom-wrapper">
+                <input type="text" id="custom-text" placeholder="Напишите, что вы хотите...">
+            </div>
+        </div>
+
+        <button type="submit" class="submit-btn">Отправить Давыдику 🔥</button>
+    </form>
+</div>
+
+<script>
+    // Показывает/скрывает текстовое поле для "Своего варианта"
+    function toggleCustomInput(show) {
+        document.getElementById('custom-wrapper').style.display = show ? 'block' : 'none';
+        if(show) document.getElementById('custom-text').focus();
+    }
+
+    // Отправка в Телеграм
+    document.getElementById('tg-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // ❗️ ВСТАВЬ СЮДА ДАННЫЕ СВОЕГО БОТА ❗️
+        const BOT_TOKEN = '8679422454:AAFZusoMdq3SQbaiEWv140_e8pr0REvGGu8'; 
+        const CHAT_ID = '574639724';
+
+        const name = document.querySelector('input[name="Участница"]:checked').value;
+        let choice = document.querySelector('input[name="Досуг"]:checked').value;
+        
+        if (choice === 'Свой вариант') {
+            const customText = document.getElementById('custom-text').value;
+            choice = customText ? `Свой вариант: ${customText}` : 'Свой вариант (ничего не написала)';
+        }
+
+        const text = `🎪 Новый выбор досуга!\n\n👑 Курочка: ${name}\n🎯 Выбор: ${choice}\n✅ Договор подписан (туалет убирает).`;
+
+        fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chat_id: CHAT_ID, text: text })
+        })
+        .then(response => {
+            if (response.ok) {
+                alert('Выбор отправлен! Ждите Давыдика 🤡');
+                document.getElementById('tg-form').reset();
+                toggleCustomInput(false);
+            } else {
+                alert('Ошибка отправки. Проверьте токен и ID.');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
